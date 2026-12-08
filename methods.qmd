@@ -1,0 +1,94 @@
+---
+title: "Methods"
+subtitle: "Data, definitions, and statistical methods"
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Numbers come from the results files (R/03_analysis.R) through R/site_numbers.R.
+source("R/site_numbers.R")
+n_bal <- bal$n_places
+```
+
+## Data sources
+
+- **Snow on the ground.** Environment and Climate Change Canada (ECCC) daily climate observations for British Columbia, from the [climate-daily collection](https://api.weather.gc.ca/collections/climate-daily) of the MSC GeoMet API, downloaded in December 2026. For each station and year, the observation for 25 December was used (and snow on the ground for 18 December, for the week-before analysis): snow on the ground (cm), new snowfall (cm), and the observation flags. Station elevation and location come from the [climate-stations collection](https://api.weather.gc.ca/collections/climate-stations). Contains information licenced under the Data Server End-use Licence of Environment and Climate Change Canada.
+- **El Niño and La Niña.** The Oceanic Niño Index from the [NOAA Climate Prediction Center](https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt), a work of the United States government in the public domain.
+
+## Definitions
+
+White Christmas (the outcome)
+: Snow on the ground of 2 cm or more on 25 December, as recorded at the station's morning observation. This follows ECCC's definition, which uses the 7 a.m. observation. The exact observation time differs between station types in the daily data (verify), so a few stations may report a slightly different hour.
+
+Observed Christmas
+: A station-year with a snow-on-ground value for 25 December. Years with no value are missing and are left out; they are never counted as zero.
+
+Trace
+: Snow on the ground of less than 0.5 cm, flagged "T". It is recorded as 0 cm and counts as not white.
+
+Perfect Christmas
+: A white Christmas with at least 0.2 cm of new snow on 25 December, ECCC's "snow on the ground and snow in the air". Years with no new-snow value are left out of this measure only.
+
+La Niña and El Niño Christmases
+: The Oceanic Niño Index for October to December of the Christmas year: La Niña at -0.5 or below, El Niño at 0.5 or above, and neutral otherwise (NOAA's thresholds).
+
+## Station records for each place
+
+Weather stations often move a short distance or get a new identifier, for example when an airport station is automated. A single station ID therefore rarely covers 70 years. To build long records:
+
+1. All `r f0(n_stations)` station IDs that make up the analyzed records were grouped around an anchor: the station with the most observed Christmases that was not already in a record.
+2. A station joined the anchor's record if it was within 10 km and within 100 m of elevation of the anchor itself. Stations were not chained through one another.
+3. When two stations in a record both reported in the same year, the anchor's value was used, then the value from the station with the longer record.
+4. A record was analyzed if it had at least 20 observed Christmases from 1955 to 2025. This left `r n_places` places, `r n_joined` of which combine two or more stations.
+
+Joined stations agreed closely. In the `r f0(agree_n)` station-years where two stations in the same record both reported, they agreed on whether the Christmas was white in `r formatC(agree_pct, format = "f", digits = 1)`% of cases. Which stations make up each record is listed in the map popups and in `data/record_stations.csv` on GitHub. Place names come from the anchor station's name, lightly cleaned.
+
+## Statistical methods
+
+**Proportions.** For each place, the proportion of observed Christmases that were white, with a Wilson score 95% confidence interval. The Wilson interval behaves well for small samples and for proportions near 0% or 100%, which are common here.
+
+**Change over time.** Rate ratios (RR) for a white Christmas came from Poisson regression with a log link and cluster-robust (sandwich) standard errors, clustered by place. This "modified Poisson" approach (Zou, 2004) estimates risk ratios for a yes-or-no outcome. Every model that compares years includes a fixed effect for each place, so each place is compared only with itself. This matters because the set of reporting stations changes a great deal over time: about 40 to 50 a year before 1980, and several hundred after. Places where every observed Christmas was white, or none was, carry no information about change within a place and drop out of these models.
+
+- **By decade:** each decade compared with the 1960s. The first and last groups are partial: 1955 to 1959, and 2020 to 2025.
+- **Two periods:** 1991 to 2025 compared with 1961 to 1990, the climate normal period. 1955 to 1960 is left out of this comparison.
+- **For each place:** the same two-period rate ratio, with a log-scale confidence interval, shown when a place has at least 10 observed Christmases in each period and at least one white Christmas in each.
+
+**El Niño and La Niña.** A model with place fixed effects, ENSO phase, and decade. La Niña and El Niño are each compared with neutral years, and La Niña is also compared directly with El Niño.
+
+**Snow a week before.** Snow on the ground of 2 cm or more on 18 December was treated as a screening test for a white Christmas. Both days had to come from the same station in the same year. Sensitivity, specificity, positive predictive value, and negative predictive value were calculated BC-wide and by elevation band, with 95% confidence intervals from a cluster bootstrap (2,000 resamples of places, percentile intervals), because years at the same place are not independent. For each place, predictive values are given as counts ("in 9 of 10 years").
+
+**Elevation.** Elevation does not vary within a place, so this is a comparison between places: four elevation bands, adjusted for decade, with standard errors clustered by place.
+
+## Sensitivity analyses
+
+The two-period comparison was repeated three ways:
+
+- **1 cm threshold** in place of 2 cm: `r ci(cm1)`, compared with `r ci(main)` in the main analysis.
+- **Anchor station only**, using only years observed by each record's anchor station: `r ci(anc)`.
+- **Balanced panel**, using only places with at least five observed Christmases in every decade from the 1960s to the 2010s (`r n_bal` places in the model): `r ci(bal)`.
+
+The decade analysis was repeated in the same three ways, and the results are on the [By decade](decades.qmd) page. ENSO results with a 1 cm threshold are in `data/results_enso.csv`.
+
+## Checking against ECCC
+
+ECCC publishes white Christmas odds for six BC cities, 1955 to 2024, without naming the stations it uses. Over the same years, this site's records give similar figures: Kamloops 54% (ECCC 51%), Kelowna 63% (63%), Penticton 34% (31%), Prince George 91% (89%), Vancouver 9% (10%), and Victoria 10% (13%). Perfect Christmas figures were also close, for example Kamloops 25% (ECCC 25%, 1955 to 2007) and Vancouver 4% (4%).
+
+## Reproducing the analysis
+
+All code is on [GitHub](https://github.com/emmabranch/bc-white-christmas). From the project folder, in Terminal:
+
+```bash
+Rscript R/01_download.R        # about a minute; raw files go to data-raw/
+Rscript R/02_join_stations.R   # station records for each place
+Rscript R/03_analysis.R        # proportions, rate ratios, sensitivity analyses
+Rscript R/04_banner.R          # hero stripes from the long-running stations
+Rscript R/05_week_before.R     # snow a week before as a screening test
+quarto render
+```
+
+The analysis uses R with dplyr, tidyr, readr, purrr, stringr, httr2, and jsonlite; the robust variance is calculated in base R. The site uses Quarto, plotly, leaflet, and DT.
+
+## Reference
+
+Zou G. A modified Poisson regression approach to prospective studies with binary data. *American Journal of Epidemiology*. 2004;159(7):702–706.

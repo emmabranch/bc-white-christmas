@@ -1,0 +1,76 @@
+---
+pagetitle: "Will it be a white Christmas?"
+page-layout: article
+toc: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Numbers come from the results files (R/03_analysis.R) through R/site_numbers.R.
+source("R/site_numbers.R")
+# Number of long-running stations behind the hero stripes (R/04_banner.R)
+n_banner <- readr::read_csv("data/results_banner_years.csv", show_col_types = FALSE)$n_panel[1]
+```
+
+<!-- Hero background: one stripe per Christmas, 1955 to 2025, made by
+     R/04_banner.R from the long-running stations; dotwork snow on top
+     (.snow in theme.scss). -->
+
+::::: {.hero-full .snow .column-screen}
+
+```{=html}
+<img class="hero-motif" src="images/motif.svg" alt="">
+```
+
+:::: {.hero-inner}
+
+[Personal project by Emma Branch · R · Quarto · open data]{.eyebrow}
+
+# Will it be a white Christmas? [Odds of snow on Christmas morning in BC, 1955 to 2025.]{.accent}
+
+Snow on Christmas morning at `r n_places` BC places: the odds for each, and how they have changed.
+
+[Look up your town](map.qmd){.btn .btn-accent} [How it was built](methods.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/bc-white-christmas){.btn .btn-ghost}
+
+[Background: one stripe per Christmas, 1955 to 2025, paler in years when more of `r n_banner` long-running stations had snow.]{.hero-note}
+
+::::
+
+:::::
+
+:::: {.stat-row .lift}
+::: {.stat-box}
+[`r n_places`]{.num}
+
+[places with 20 or more Christmases on record]{.lab}
+:::
+::: {.stat-box}
+[`r f0(n_xmas)`]{.num}
+
+[Christmas mornings measured, 1955 to 2025]{.lab}
+:::
+::: {.stat-box}
+[`r less_pct`%]{.num}
+
+[fewer white Christmases since 1991]{.lab}
+:::
+::: {.stat-box}
+[`r f2(le$rr)`×]{.num}
+
+[as many in La Niña years as in El Niño years]{.lab}
+:::
+::::
+
+## What this site shows
+
+- **Your odds depend mostly on where you are.** Vancouver had a white Christmas in `r f0(pl("Vancouver")$pct)`% of observed years and Victoria in `r f0(pl("Victoria")$pct)`%, compared with `r f0(pl("Kelowna")$pct)`% in Kelowna, `r f0(pl("Kamloops")$pct)`% in Kamloops, and `r f0(pl("Prince George")$pct)`% in Prince George. [Look up your town](map.qmd).
+- **White Christmases have become less common.** Comparing each place only with itself, the rate in 1991 to 2025 was `r f0(100 * main$rr)`% of the rate in 1961 to 1990 (rate ratio `r ci_in(main)`). The drop was largest in the 2000s and 2010s. A smaller set of long-running stations shows a smaller change that is not statistically significant. See [By decade](decades.qmd).
+- **La Niña helps.** `r f0(raw("La Niña")$pct)`% of observed Christmases in La Niña years were white, compared with `r f0(raw("El Niño")$pct)`% in El Niño years. See [Snow factors](factors.qmd).
+- **Height helps more.** Stations at 1,000 m and above were white on `r f0(elev$pct[elev$band == "1,000 m and over"])`% of Christmases; stations under 100 m on `r f0(elev$pct[elev$band == "Under 100 m"])`%.
+
+A white Christmas here follows Environment and Climate Change Canada's definition: at least 2 cm of snow on the ground on Christmas morning. The numbers describe the past at each weather station. They are not a forecast for this year.
+
+## How it was built
+
+Environment and Climate Change Canada's daily climate records for every BC weather station, joined into long records for each place, with Wilson confidence intervals for each place's share, and Poisson models with robust standard errors for the change over time. The [Methods](methods.qmd) page has the details, and [Limitations](limitations.qmd) says what the numbers cannot tell you.

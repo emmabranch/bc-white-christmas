@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><defs><pattern id="stipX" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.05" fill="#111111"/></pattern></defs>
+<!-- trunk -->
+<rect x="52" y="92" width="16" height="16" fill="#8A5A2B" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+<!-- three-tier spruce -->
+<path d="M60 14 L80 44 L71 44 L88 68 L78 68 L98 94 L22 94 L42 68 L32 68 L49 44 L40 44 Z" fill="#2E9E4F" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+<!-- dotwork shade down the right side -->
+<path d="M60 14 L80 44 L71 44 L88 68 L78 68 L98 94 L72 94 L66 68 L70 68 L64 44 L68 44 Z" fill="url(#stipX)" opacity="0.5"/>
+<!-- two red baubles -->
+<circle cx="50" cy="80" r="5" fill="#D7263D" stroke="#111111" stroke-width="2.5"/>
+<circle cx="66" cy="56" r="5" fill="#D7263D" stroke="#111111" stroke-width="2.5"/>
+<!-- gold star -->
+<path d="M60 3 L63.5 11 L72 11.6 L65.5 17 L67.6 25.4 L60 20.8 L52.4 25.4 L54.5 17 L48 11.6 L56.5 11 Z" fill="#F2B705" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+</svg>

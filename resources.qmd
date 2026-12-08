@@ -1,0 +1,81 @@
+---
+title: "Resources"
+subtitle: "Key numbers, plain-language terms, and how to credit"
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Key numbers for reporters, from the same results files as the rest of the
+# site (R/03_analysis.R through R/site_numbers.R), so they update whenever the
+# analysis is re-run.
+source("R/site_numbers.R")
+```
+
+Every figure here comes from the analysis on this site, based on Environment and Climate Change Canada (ECCC) daily climate data for 1955 to 2025. Please name the source and the period with any figure, and link to the page it comes from.
+
+## Key numbers
+
+- **`r n_places` BC places** have a snow depth on record for at least 20 Christmases from 1955 to 2025, `r f0(n_xmas)` Christmas mornings in all. See [Look up your town](map.qmd).
+- **City odds of a white Christmas** (share of observed Christmases with at least 2 cm on the ground):
+  - Vancouver: `r pct_ci(pl("Vancouver"))`, `r pl("Vancouver")$n_white` of `r pl("Vancouver")$n_obs` years
+  - Victoria: `r pct_ci(pl("Victoria"))`, `r pl("Victoria")$n_white` of `r pl("Victoria")$n_obs` years
+  - Kelowna: `r pct_ci(pl("Kelowna"))`, `r pl("Kelowna")$n_white` of `r pl("Kelowna")$n_obs` years
+  - Kamloops: `r pct_ci(pl("Kamloops"))`, `r pl("Kamloops")$n_white` of `r pl("Kamloops")$n_obs` years
+  - Prince George: `r pct_ci(pl("Prince George"))`, `r pl("Prince George")$n_white` of `r pl("Prince George")$n_obs` years
+- **White Christmases have become less common.** Within the same places, the rate in 1991 to 2025 was about `r less_pct`% lower than in 1961 to 1990 (rate ratio `r ci_in(main)`). See [By decade](decades.qmd).
+- **The drop was largest in the 2000s and 2010s:** rate ratios of `r ci(dec("2000s"))` and `r ci(dec("2010s"))` compared with the 1960s. The 2020s so far are not clearly different from the 1960s.
+- **La Niña years were snowier.** `r f0(raw("La Niña")$pct)`% of observed Christmases in La Niña years were white, compared with `r f0(raw("El Niño")$pct)`% in El Niño years (rate ratio `r ci_in(le)`, within the same places, adjusted for decade). See [Snow factors](factors.qmd).
+- **Elevation matters most:** `r f0(elev$pct[elev$band == "1,000 m and over"])`% white at 1,000 m and above, `r f0(elev$pct[elev$band == "Under 100 m"])`% under 100 m.
+
+## Terms in plain words
+
+White Christmas
+: At least 2 cm of snow on the ground on Christmas morning (ECCC's definition). Snow does not need to fall that day.
+
+Perfect Christmas
+: A white Christmas with snow falling during the day as well.
+
+Observed Christmas
+: A year when the station recorded a snow depth on 25 December. Years with no record are left out, not counted as snowless.
+
+Proportion (or share)
+: White Christmases divided by observed Christmases at a place.
+
+Confidence interval
+: The range of values consistent with the data. A place with few years of records has a wide range.
+
+Rate ratio
+: How many times higher one rate is than another. A rate ratio of 0.89 means a rate 11% lower; 1.45 means 45% higher.
+
+Statistically significant
+: When a 95% confidence interval for a ratio does not include 1, the difference is statistically significant at the 5% level.
+
+La Niña and El Niño
+: The cool and warm phases of the tropical Pacific, which tilt BC winters colder and snowier (La Niña) or milder (El Niño).
+
+## Things to keep in mind
+
+- **These are historical odds, not a forecast** for this year.
+- **A station is a point.** Snow at the airport may differ from snow downtown or up the hill.
+- **The number of stations changes over time,** so year-by-year counts of white places are not a trend. The rate ratios compare each place with itself.
+- **The result for long-running stations alone is smaller and not statistically significant** (rate ratio `r ci_in(bal)`). Please mention this if you report the overall change.
+- See [Limitations](limitations.qmd) for more.
+
+## Download the numbers
+
+- [White Christmas odds for every place](data/results_places.csv) (CSV): place, location, elevation, observed and white Christmases, shares with 95% confidence intervals at 2 cm and 1 cm, perfect Christmases, and the 1955 to 1990 and 1991 to 2025 comparison.
+- [Year-by-year records for every place](data/xmas_records.csv) (CSV): one row per place and observed year, with snow depth and new snow.
+
+## Reusing this material
+
+- **Charts, text, and the derived tables above:** free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit "Emma Branch, [Source to Sea Data](https://sourcetoseadata.ca)" and link to the page.
+- **Underlying observations:** these come from Environment and Climate Change Canada and must carry ECCC's attribution: "Contains information licenced under the Data Server End-use Licence of Environment and Climate Change Canada." The original data are available from [ECCC's historical climate data](https://climate.weather.gc.ca/) and the [MSC GeoMet API](https://api.weather.gc.ca/).
+- **El Niño and La Niña index:** NOAA Climate Prediction Center, public domain.
+- **Code:** MIT licence, on [GitHub](https://github.com/emmabranch/bc-white-christmas).
+
+**Suggested citation:** Branch, E. (2026). *Will it be a white Christmas? Odds of snow on the ground on 25 December at BC weather stations, 1955 to 2025.* [Source to Sea Data](https://sourcetoseadata.ca). https://emmabranch.github.io/bc-white-christmas/
+
+## Questions or specific numbers
+
+If you need a figure for a particular place or period, or want to check how something was calculated, email [hello@sourcetoseadata.ca](mailto:hello@sourcetoseadata.ca).

@@ -1,0 +1,142 @@
+---
+title: "By decade"
+subtitle: "How the chance of a white Christmas has changed since the 1950s"
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Data: data/results_decades.csv, results_periods.csv, and results_bc_by_year.csv,
+# made by R/03_analysis.R.
+library(dplyr)
+library(plotly)
+source("R/theme_eb.R")
+eb_use("bc-white-christmas")
+
+dec <- readr::read_csv("data/results_decades.csv", show_col_types = FALSE,
+                       col_types = readr::cols(decade = "c", model = "c", .default = "d"))
+per <- readr::read_csv("data/results_periods.csv", show_col_types = FALSE)
+yr  <- readr::read_csv("data/results_bc_by_year.csv", show_col_types = FALSE)
+
+f2 <- function(x) formatC(x, format = "f", digits = 2)
+ci <- function(d) paste0(f2(d$rr), " (95% CI ", f2(d$lcl), " to ", f2(d$ucl), ")")
+ci_in <- function(d) paste0(f2(d$rr), "; 95% CI ", f2(d$lcl), " to ", f2(d$ucl))
+main <- filter(per, model == "Main: 2 cm, all places")
+bal  <- filter(per, model == "Sensitivity: balanced panel")
+one  <- filter(per, model == "Sensitivity: 1 cm threshold")
+anc  <- filter(per, model == "Sensitivity: anchor station only")
+d00  <- filter(dec, model == "Main: 2 cm, all places", decade == "2000s")
+d10  <- filter(dec, model == "Main: 2 cm, all places", decade == "2010s")
+d20  <- filter(dec, model == "Main: 2 cm, all places", decade == "2020s")
+pct_less <- function(rr) formatC(100 * (1 - rr), format = "f", digits = 0)
+
+# Model styling: colour and marker shape both differ, so models can be told
+# apart without colour
+models <- tibble::tribble(
+  ~model,                              ~short,                    ~col,         ~sym,
+  "Main: 2 cm, all places",            "Main: 2 cm, all places",  "#9B0FA0",    "circle",
+  "Sensitivity: 1 cm threshold",       "1 cm threshold",          "#8FE3FF",    "diamond",
+  "Sensitivity: balanced panel",       "Balanced panel",          "#F5B8FF",    "square",
+  "Sensitivity: anchor station only",  "Anchor station only",     "#111111",    "triangle-up"
+)
+```
+
+## The short answer
+
+Comparing each place only with itself, white Christmases were less common in 1991 to 2025 than in 1961 to 1990: the rate ratio is `r ci(main)`. That is about `r pct_less(main$rr)`% fewer white Christmases, from `r format(main$n_obs, big.mark = ",")` observed Christmases at `r main$n_places` places.
+
+The drop is clearest in the 2000s (rate ratio `r ci_in(d00)`, compared with the 1960s) and the 2010s (`r ci_in(d10)`). The 2020s so far, 2020 to 2025, are not clearly different from the 1960s (`r ci_in(d20)`); this short period includes the snowy Christmases of 2021 and 2022.
+
+## By decade
+
+Each point is a rate ratio compared with the 1960s, with its 95% confidence interval. Below 1 means fewer white Christmases than in the 1960s. The main result is in plum; click the legend to show the sensitivity analyses.
+
+```{r}
+#| label: chart-decades
+dplot <- dec |>
+  left_join(models, by = "model") |>
+  mutate(decade_lab = recode(decade, "1950s" = "1955 to 59", "2020s" = "2020 to 25"),
+         x = as.integer(factor(decade)) + (match(model, models$model) - 2.5) * 0.12)
+lv <- levels(factor(dec$decade))
+xlabs <- recode(lv, "1950s" = "1955 to 59", "2020s" = "2020 to 25")
+
+p <- plot_ly()
+for (i in seq_len(nrow(models))) {
+  m <- filter(dplot, model == models$model[i])
+  p <- p |> add_trace(
+    data = m, x = ~x, y = ~rr, type = "scatter", mode = "markers",
+    name = models$short[i],
+    visible = if (i == 1) TRUE else "legendonly",
+    marker = list(color = models$col[i], symbol = models$sym[i], size = 11,
+                  line = list(color = "#111111", width = 1.5)),
+    error_y = list(type = "data", symmetric = FALSE, array = ~ucl - rr, arrayminus = ~rr - lcl,
+                   color = "#111111", thickness = 1.5, width = 4),
+    text = ~paste0("<b>", decade_lab, "</b> (", models$short[i], ")<br>Rate ratio ",
+                   f2(rr), "<br>95% CI ", f2(lcl), " to ", f2(ucl)),
+    hoverinfo = "text")
+}
+p |>
+  layout(
+    xaxis = list(title = "", tickvals = seq_along(lv), ticktext = xlabs, fixedrange = TRUE),
+    yaxis = list(title = "Rate ratio (1960s = 1)", type = "log",
+                 tickvals = c(0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2), fixedrange = TRUE),
+    shapes = list(list(type = "line", xref = "paper", x0 = 0, x1 = 1, y0 = 1, y1 = 1,
+                       line = list(color = "#111111", width = 1.5, dash = "dot"))),
+    legend = list(orientation = "h", y = 1.12),
+    margin = list(t = 40)
+  ) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "y")
+```
+
+## Sensitivity analyses
+
+The comparison of 1991 to 2025 with 1961 to 1990 was repeated three ways:
+
+- **1 cm threshold** in place of 2 cm: `r ci(one)`.
+- **Anchor station only**, leaving out years filled in from nearby stations: `r ci(anc)`.
+- **Balanced panel**, only the `r bal$n_places` places with at least five observed Christmases in every decade from the 1960s to the 2010s: `r ci(bal)`. The confidence interval includes 1, so this smaller set of long-running stations (mostly airports and lightstations) does not show a statistically significant change on its own.
+
+```{r}
+#| label: chart-periods
+#| fig-height: 3.6
+pp <- per |>
+  left_join(models, by = "model") |>
+  mutate(y = rev(seq_len(n())))
+plot_ly(pp, x = ~rr, y = ~y, type = "scatter", mode = "markers",
+        marker = list(color = ~col, symbol = ~sym, size = 12,
+                      line = list(color = "#111111", width = 1.5)),
+        error_x = list(type = "data", symmetric = FALSE, array = ~ucl - rr, arrayminus = ~rr - lcl,
+                       color = "#111111", thickness = 1.5, width = 4),
+        text = ~paste0("<b>", short, "</b><br>Rate ratio ", f2(rr), "<br>95% CI ", f2(lcl),
+                       " to ", f2(ucl), "<br>", n_obs, " Christmases, ", n_places, " places"),
+        hoverinfo = "text") |>
+  layout(
+    xaxis = list(title = "Rate ratio, 1991 to 2025 compared with 1961 to 1990", type = "log",
+                 tickvals = c(0.8, 0.85, 0.9, 0.95, 1, 1.05), fixedrange = TRUE),
+    yaxis = list(title = "", tickvals = ~y, ticktext = ~short, fixedrange = TRUE),
+    shapes = list(list(type = "line", yref = "paper", y0 = 0, y1 = 1, x0 = 1, x1 = 1,
+                       line = list(color = "#111111", width = 1.5, dash = "dot"))),
+    showlegend = FALSE, margin = list(l = 10)
+  ) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "x")
+```
+
+## Year by year
+
+The share of reporting places with a white Christmas each year. This is descriptive only: the set of reporting stations changes over time (few before 1980, many more after), so the bars are not a trend on their own. The rate ratios above handle that by comparing each place with itself.
+
+```{r}
+#| label: chart-years
+plot_ly(yr, x = ~year, y = ~pct_white, type = "bar",
+        marker = list(color = "#9B0FA0", line = list(color = "#111111", width = 0.8)),
+        text = ~paste0("<b>", year, "</b><br>", round(pct_white), "% of ", n_places,
+                       " reporting places were white"),
+        hoverinfo = "text", textposition = "none") |>
+  layout(xaxis = list(title = "", fixedrange = TRUE, dtick = 10),
+         yaxis = list(title = "Places with a white Christmas (%)", range = c(0, 100), fixedrange = TRUE),
+         bargap = 0.15) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "y")
+```

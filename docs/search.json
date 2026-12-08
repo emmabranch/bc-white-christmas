@@ -1,0 +1,240 @@
+[
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "Every December, someone asks whether it will snow for Christmas. Environment and Climate Change Canada keeps daily snow depth records for weather stations across British Columbia, some going back to the 1950s. This project turns those records into the odds of a white Christmas for each community, with honest uncertainty, and asks how those odds have changed."
+  },
+  {
+    "objectID": "about.html#why-white-christmases",
+    "href": "about.html#why-white-christmases",
+    "title": "About",
+    "section": "",
+    "text": "Every December, someone asks whether it will snow for Christmas. Environment and Climate Change Canada keeps daily snow depth records for weather stations across British Columbia, some going back to the 1950s. This project turns those records into the odds of a white Christmas for each community, with honest uncertainty, and asks how those odds have changed."
+  },
+  {
+    "objectID": "about.html#about-the-author",
+    "href": "about.html#about-the-author",
+    "title": "About",
+    "section": "About the author",
+    "text": "About the author\nEmma Branch is an epidemiologist and PhD candidate in Population and Public Health at the University of British Columbia. She also runs Source to Sea Data, a small independent data consultancy. This is a personal project. More projects: emmabranch.github.io.\nThis site is not affiliated with or endorsed by Environment and Climate Change Canada. The observations are theirs; the analysis and interpretation are mine.\nThis project was made on the territories of the Coast Salish peoples, including the kʷikʷəƛ̓əm (Kwikwetlem) First Nation."
+  },
+  {
+    "objectID": "limitations.html",
+    "href": "limitations.html",
+    "title": "Limitations",
+    "section": "",
+    "text": "These are past odds, not a forecast. Each place’s share describes the Christmases that were observed there. The weather this December depends on this December. For the coming days, see ECCC’s forecasts.\nCoverage changes a lot over time. Only about 40 to 50 stations reported snow depth each Christmas before 1980, mostly airports and lightstations. Several hundred did from 1980 to the mid-1990s, and fewer since. The models compare each place with itself to deal with this, but the early decades rest on a small, mostly low-elevation set of stations, and their confidence intervals are wider.\nMissing years may not be random. Years with no snow depth are left out, not counted as zero. If an observer was more likely to skip the measurement on a snowless (or very snowy) Christmas, a place’s share would be biased. There is no way to check this in the data. Every share on the site shows its denominator so readers can see how many years it rests on.\nJoined records mix nearby stations. Joining stations within 10 km and 100 m of elevation makes long records possible, but snow depth can differ over short distances, especially near the coast and in valleys. Joined stations agreed on white or not in 95.6% of overlapping years, and the results changed little when only each record’s anchor station was used.\nA station is a point, not a town. A town’s snow can differ between the valley bottom and the hillside, or between the airport and downtown. The “place” names come from station names, and some records are at dams, lightstations, or ski hills rather than in a community.\nObservation times differ. ECCC’s definition uses the 7 a.m. reading. The daily data combine stations with different observation routines (verify), which could shift a borderline year either way.\nShort records have wide intervals. A place with 20 observed Christmases has a 95% confidence interval roughly 40 percentage points wide when its share is near 50%. Places with fewer than 20 observed Christmases are not shown.\nThe balanced panel result is not statistically significant. The places with good coverage in every decade (mostly airports and lightstations) show a smaller drop (rate ratio 0.94; 95% CI 0.88 to 1.01) than the full set. The full analysis includes many more places but relies on stations that start around 1980, so the change it shows is weighted towards the period after 1980.\nThe latest years are a partial decade. 2020 to 2025 includes the snowy Christmases of 2021 and 2022. Six years are too few to say whether that period differs from the 1960s.\nEl Niño and La Niña are one influence among many. The rate ratios describe an association across 71 Christmases; they do not predict any single year.\nElevation is confounded with distance from the ocean. Most low stations are on the coast, so the elevation comparison also reflects the milder coastal climate."
+  },
+  {
+    "objectID": "factors.html",
+    "href": "factors.html",
+    "title": "Snow factors",
+    "section": "",
+    "text": "If there is snow on the ground on 18 December, will it still be a white Christmas? Here, snow (at least 2 cm) a week before is treated like a screening test, and a white Christmas is the outcome it tries to predict. Both days come from the same station in the same year: 7,749 place-years at 211 places.\nAcross BC, a week-before snow cover was followed by a white Christmas 91% (95% CI 90% to 93%) of the time (the positive predictive value). No snow a week before was followed by a green Christmas 88% (95% CI 86% to 89%) of the time (the negative predictive value). The test caught 86% (95% CI 83% to 88%) of white Christmases (sensitivity) and correctly ruled out 93% (95% CI 91% to 94%) of green ones (specificity).\nThe catch, familiar from medical screening: predictive values depend on how common the outcome is. On the coast, where white Christmases are rare, snow a week before is a much weaker sign: it was followed by a white Christmas only 69% (95% CI 57% to 78%) of the time at stations under 100 m. In the mountains, where white Christmases are the rule, it is the absence of snow that tells you little.\n\n\n\n\n\n\nConfidence intervals come from a cluster bootstrap over places, because years at the same place are not independent. Few high stations ever had a snowless 18 December, so the negative predictive value at 1,000 m and over is very uncertain. Each place’s own figures are in its popup on the map."
+  },
+  {
+    "objectID": "factors.html#snow-a-week-before",
+    "href": "factors.html#snow-a-week-before",
+    "title": "Snow factors",
+    "section": "",
+    "text": "If there is snow on the ground on 18 December, will it still be a white Christmas? Here, snow (at least 2 cm) a week before is treated like a screening test, and a white Christmas is the outcome it tries to predict. Both days come from the same station in the same year: 7,749 place-years at 211 places.\nAcross BC, a week-before snow cover was followed by a white Christmas 91% (95% CI 90% to 93%) of the time (the positive predictive value). No snow a week before was followed by a green Christmas 88% (95% CI 86% to 89%) of the time (the negative predictive value). The test caught 86% (95% CI 83% to 88%) of white Christmases (sensitivity) and correctly ruled out 93% (95% CI 91% to 94%) of green ones (specificity).\nThe catch, familiar from medical screening: predictive values depend on how common the outcome is. On the coast, where white Christmases are rare, snow a week before is a much weaker sign: it was followed by a white Christmas only 69% (95% CI 57% to 78%) of the time at stations under 100 m. In the mountains, where white Christmases are the rule, it is the absence of snow that tells you little.\n\n\n\n\n\n\nConfidence intervals come from a cluster bootstrap over places, because years at the same place are not independent. Few high stations ever had a snowless 18 December, so the negative predictive value at 1,000 m and over is very uncertain. Each place’s own figures are in its popup on the map."
+  },
+  {
+    "objectID": "factors.html#el-niño-and-la-niña",
+    "href": "factors.html#el-niño-and-la-niña",
+    "title": "Snow factors",
+    "section": "El Niño and La Niña",
+    "text": "El Niño and La Niña\nLa Niña and El Niño are the cool and warm phases of the tropical Pacific. They tilt BC winters colder and snowier (La Niña) or milder (El Niño). Each Christmas was classed by NOAA’s Oceanic Niño Index for October to December of that year. From 1955 to 2025 there were 24 La Niña Christmases, 24 El Niño Christmases, and 23 neutral ones.\nA white Christmas was more likely in La Niña years: 54% of observed Christmases, compared with 49% in neutral years and 40% in El Niño years. Within the same places, and adjusted for decade, the rate ratio for La Niña compared with El Niño is 1.45 (95% CI 1.34 to 1.56). Compared with neutral years, La Niña’s rate ratio is 1.16 (95% CI 1.10 to 1.22) and El Niño’s is 0.80 (95% CI 0.75 to 0.84).\n\n\n\n\n\n\nThe raw percentages mix places with very different snow chances. The rate ratios compare each place with itself, so they are the better guide to the size of the effect."
+  },
+  {
+    "objectID": "factors.html#elevation",
+    "href": "factors.html#elevation",
+    "title": "Snow factors",
+    "section": "Elevation",
+    "text": "Elevation\nElevation matters more than anything else here. 97% of observed Christmases at places 1,000 m and higher were white, compared with 14% at places under 100 m (mostly on the coast). This comparison is between places, adjusted for decade, so it also reflects where low and high stations are: most low stations are near the ocean."
+  },
+  {
+    "objectID": "factors.html#the-perfect-christmas",
+    "href": "factors.html#the-perfect-christmas",
+    "title": "Snow factors",
+    "section": "The perfect Christmas",
+    "text": "The perfect Christmas\nA “perfect” Christmas, in Environment and Climate Change Canada’s phrase, has snow on the ground in the morning and snow falling during the day. Here, that means at least 2 cm on the ground and at least 0.2 cm of new snow on 25 December. Years when new snow was not recorded are left out.\n\n\n\n\n\n\nPlaces with at least 30 Christmases where both snow depth and new snow were recorded. Every place’s perfect Christmas figure is in its popup on the map."
+  },
+  {
+    "objectID": "map.html",
+    "href": "map.html",
+    "title": "Look up your town",
+    "section": "",
+    "text": "Type your town in the box (or click a circle) to zoom in and see its numbers. Each circle is one place’s weather station record, joined across stations that moved nearby. The colour shows the share of observed Christmases that were white, and the larger the circle, the more Christmases were observed. The table below the map lists every place; click a row to find it on the map.\n\n\n\nFind a place\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe confidence interval shows how much the share could differ by chance, given the number of Christmases observed. Places with short records have wide intervals. Places are included if they have at least 20 observed Christmases; see Methods."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Will it be a white Christmas? Odds of snow on Christmas morning in BC, 1955 to 2025.",
+    "section": "",
+    "text": "Personal project by Emma Branch · R · Quarto · open data\n\n\nSnow on Christmas morning at 211 BC places: the odds for each, and how they have changed.\nLook up your town How it was built Code on GitHub\nBackground: one stripe per Christmas, 1955 to 2025, paler in years when more of 27 long-running stations had snow."
+  },
+  {
+    "objectID": "index.html#what-this-site-shows",
+    "href": "index.html#what-this-site-shows",
+    "title": "Will it be a white Christmas? Odds of snow on Christmas morning in BC, 1955 to 2025.",
+    "section": "What this site shows",
+    "text": "What this site shows\n\nYour odds depend mostly on where you are. Vancouver had a white Christmas in 8% of observed years and Victoria in 10%, compared with 63% in Kelowna, 54% in Kamloops, and 91% in Prince George. Look up your town.\nWhite Christmases have become less common. Comparing each place only with itself, the rate in 1991 to 2025 was 89% of the rate in 1961 to 1990 (rate ratio 0.89; 95% CI 0.85 to 0.93). The drop was largest in the 2000s and 2010s. A smaller set of long-running stations shows a smaller change that is not statistically significant. See By decade.\nLa Niña helps. 54% of observed Christmases in La Niña years were white, compared with 40% in El Niño years. See Snow factors.\nHeight helps more. Stations at 1,000 m and above were white on 97% of Christmases; stations under 100 m on 14%.\n\nA white Christmas here follows Environment and Climate Change Canada’s definition: at least 2 cm of snow on the ground on Christmas morning. The numbers describe the past at each weather station. They are not a forecast for this year."
+  },
+  {
+    "objectID": "index.html#how-it-was-built",
+    "href": "index.html#how-it-was-built",
+    "title": "Will it be a white Christmas? Odds of snow on Christmas morning in BC, 1955 to 2025.",
+    "section": "How it was built",
+    "text": "How it was built\nEnvironment and Climate Change Canada’s daily climate records for every BC weather station, joined into long records for each place, with Wilson confidence intervals for each place’s share, and Poisson models with robust standard errors for the change over time. The Methods page has the details, and Limitations says what the numbers cannot tell you."
+  },
+  {
+    "objectID": "decades.html",
+    "href": "decades.html",
+    "title": "By decade",
+    "section": "",
+    "text": "Comparing each place only with itself, white Christmases were less common in 1991 to 2025 than in 1961 to 1990: the rate ratio is 0.89 (95% CI 0.85 to 0.93). That is about 11% fewer white Christmases, from 6,854 observed Christmases at 180 places.\nThe drop is clearest in the 2000s (rate ratio 0.79; 95% CI 0.70 to 0.89, compared with the 1960s) and the 2010s (0.84; 95% CI 0.74 to 0.95). The 2020s so far, 2020 to 2025, are not clearly different from the 1960s (0.96; 95% CI 0.85 to 1.08); this short period includes the snowy Christmases of 2021 and 2022."
+  },
+  {
+    "objectID": "decades.html#the-short-answer",
+    "href": "decades.html#the-short-answer",
+    "title": "By decade",
+    "section": "",
+    "text": "Comparing each place only with itself, white Christmases were less common in 1991 to 2025 than in 1961 to 1990: the rate ratio is 0.89 (95% CI 0.85 to 0.93). That is about 11% fewer white Christmases, from 6,854 observed Christmases at 180 places.\nThe drop is clearest in the 2000s (rate ratio 0.79; 95% CI 0.70 to 0.89, compared with the 1960s) and the 2010s (0.84; 95% CI 0.74 to 0.95). The 2020s so far, 2020 to 2025, are not clearly different from the 1960s (0.96; 95% CI 0.85 to 1.08); this short period includes the snowy Christmases of 2021 and 2022."
+  },
+  {
+    "objectID": "decades.html#by-decade",
+    "href": "decades.html#by-decade",
+    "title": "By decade",
+    "section": "By decade",
+    "text": "By decade\nEach point is a rate ratio compared with the 1960s, with its 95% confidence interval. Below 1 means fewer white Christmases than in the 1960s. The main result is in plum; click the legend to show the sensitivity analyses."
+  },
+  {
+    "objectID": "decades.html#sensitivity-analyses",
+    "href": "decades.html#sensitivity-analyses",
+    "title": "By decade",
+    "section": "Sensitivity analyses",
+    "text": "Sensitivity analyses\nThe comparison of 1991 to 2025 with 1961 to 1990 was repeated three ways:\n\n1 cm threshold in place of 2 cm: 0.90 (95% CI 0.86 to 0.94).\nAnchor station only, leaving out years filled in from nearby stations: 0.87 (95% CI 0.83 to 0.91).\nBalanced panel, only the 26 places with at least five observed Christmases in every decade from the 1960s to the 2010s: 0.94 (95% CI 0.88 to 1.01). The confidence interval includes 1, so this smaller set of long-running stations (mostly airports and lightstations) does not show a statistically significant change on its own."
+  },
+  {
+    "objectID": "decades.html#year-by-year",
+    "href": "decades.html#year-by-year",
+    "title": "By decade",
+    "section": "Year by year",
+    "text": "Year by year\nThe share of reporting places with a white Christmas each year. This is descriptive only: the set of reporting stations changes over time (few before 1980, many more after), so the bars are not a trend on their own. The rate ratios above handle that by comparing each place with itself."
+  },
+  {
+    "objectID": "methods.html",
+    "href": "methods.html",
+    "title": "Methods",
+    "section": "",
+    "text": "Snow on the ground. Environment and Climate Change Canada (ECCC) daily climate observations for British Columbia, from the climate-daily collection of the MSC GeoMet API, downloaded in December 2026. For each station and year, the observation for 25 December was used (and snow on the ground for 18 December, for the week-before analysis): snow on the ground (cm), new snowfall (cm), and the observation flags. Station elevation and location come from the climate-stations collection. Contains information licenced under the Data Server End-use Licence of Environment and Climate Change Canada.\nEl Niño and La Niña. The Oceanic Niño Index from the NOAA Climate Prediction Center, a work of the United States government in the public domain."
+  },
+  {
+    "objectID": "methods.html#data-sources",
+    "href": "methods.html#data-sources",
+    "title": "Methods",
+    "section": "",
+    "text": "Snow on the ground. Environment and Climate Change Canada (ECCC) daily climate observations for British Columbia, from the climate-daily collection of the MSC GeoMet API, downloaded in December 2026. For each station and year, the observation for 25 December was used (and snow on the ground for 18 December, for the week-before analysis): snow on the ground (cm), new snowfall (cm), and the observation flags. Station elevation and location come from the climate-stations collection. Contains information licenced under the Data Server End-use Licence of Environment and Climate Change Canada.\nEl Niño and La Niña. The Oceanic Niño Index from the NOAA Climate Prediction Center, a work of the United States government in the public domain."
+  },
+  {
+    "objectID": "methods.html#definitions",
+    "href": "methods.html#definitions",
+    "title": "Methods",
+    "section": "Definitions",
+    "text": "Definitions\n\nWhite Christmas (the outcome)\n\nSnow on the ground of 2 cm or more on 25 December, as recorded at the station’s morning observation. This follows ECCC’s definition, which uses the 7 a.m. observation. The exact observation time differs between station types in the daily data (verify), so a few stations may report a slightly different hour.\n\nObserved Christmas\n\nA station-year with a snow-on-ground value for 25 December. Years with no value are missing and are left out; they are never counted as zero.\n\nTrace\n\nSnow on the ground of less than 0.5 cm, flagged “T”. It is recorded as 0 cm and counts as not white.\n\nPerfect Christmas\n\nA white Christmas with at least 0.2 cm of new snow on 25 December, ECCC’s “snow on the ground and snow in the air”. Years with no new-snow value are left out of this measure only.\n\nLa Niña and El Niño Christmases\n\nThe Oceanic Niño Index for October to December of the Christmas year: La Niña at -0.5 or below, El Niño at 0.5 or above, and neutral otherwise (NOAA’s thresholds)."
+  },
+  {
+    "objectID": "methods.html#station-records-for-each-place",
+    "href": "methods.html#station-records-for-each-place",
+    "title": "Methods",
+    "section": "Station records for each place",
+    "text": "Station records for each place\nWeather stations often move a short distance or get a new identifier, for example when an airport station is automated. A single station ID therefore rarely covers 70 years. To build long records:\n\nAll 516 station IDs that make up the analyzed records were grouped around an anchor: the station with the most observed Christmases that was not already in a record.\nA station joined the anchor’s record if it was within 10 km and within 100 m of elevation of the anchor itself. Stations were not chained through one another.\nWhen two stations in a record both reported in the same year, the anchor’s value was used, then the value from the station with the longer record.\nA record was analyzed if it had at least 20 observed Christmases from 1955 to 2025. This left 211 places, 98 of which combine two or more stations.\n\nJoined stations agreed closely. In the 3,665 station-years where two stations in the same record both reported, they agreed on whether the Christmas was white in 95.6% of cases. Which stations make up each record is listed in the map popups and in data/record_stations.csv on GitHub. Place names come from the anchor station’s name, lightly cleaned."
+  },
+  {
+    "objectID": "methods.html#statistical-methods",
+    "href": "methods.html#statistical-methods",
+    "title": "Methods",
+    "section": "Statistical methods",
+    "text": "Statistical methods\nProportions. For each place, the proportion of observed Christmases that were white, with a Wilson score 95% confidence interval. The Wilson interval behaves well for small samples and for proportions near 0% or 100%, which are common here.\nChange over time. Rate ratios (RR) for a white Christmas came from Poisson regression with a log link and cluster-robust (sandwich) standard errors, clustered by place. This “modified Poisson” approach (Zou, 2004) estimates risk ratios for a yes-or-no outcome. Every model that compares years includes a fixed effect for each place, so each place is compared only with itself. This matters because the set of reporting stations changes a great deal over time: about 40 to 50 a year before 1980, and several hundred after. Places where every observed Christmas was white, or none was, carry no information about change within a place and drop out of these models.\n\nBy decade: each decade compared with the 1960s. The first and last groups are partial: 1955 to 1959, and 2020 to 2025.\nTwo periods: 1991 to 2025 compared with 1961 to 1990, the climate normal period. 1955 to 1960 is left out of this comparison.\nFor each place: the same two-period rate ratio, with a log-scale confidence interval, shown when a place has at least 10 observed Christmases in each period and at least one white Christmas in each.\n\nEl Niño and La Niña. A model with place fixed effects, ENSO phase, and decade. La Niña and El Niño are each compared with neutral years, and La Niña is also compared directly with El Niño.\nSnow a week before. Snow on the ground of 2 cm or more on 18 December was treated as a screening test for a white Christmas. Both days had to come from the same station in the same year. Sensitivity, specificity, positive predictive value, and negative predictive value were calculated BC-wide and by elevation band, with 95% confidence intervals from a cluster bootstrap (2,000 resamples of places, percentile intervals), because years at the same place are not independent. For each place, predictive values are given as counts (“in 9 of 10 years”).\nElevation. Elevation does not vary within a place, so this is a comparison between places: four elevation bands, adjusted for decade, with standard errors clustered by place."
+  },
+  {
+    "objectID": "methods.html#sensitivity-analyses",
+    "href": "methods.html#sensitivity-analyses",
+    "title": "Methods",
+    "section": "Sensitivity analyses",
+    "text": "Sensitivity analyses\nThe two-period comparison was repeated three ways:\n\n1 cm threshold in place of 2 cm: 0.90 (95% CI 0.86 to 0.94), compared with 0.89 (95% CI 0.85 to 0.93) in the main analysis.\nAnchor station only, using only years observed by each record’s anchor station: 0.87 (95% CI 0.83 to 0.91).\nBalanced panel, using only places with at least five observed Christmases in every decade from the 1960s to the 2010s (26 places in the model): 0.94 (95% CI 0.88 to 1.01).\n\nThe decade analysis was repeated in the same three ways, and the results are on the By decade page. ENSO results with a 1 cm threshold are in data/results_enso.csv."
+  },
+  {
+    "objectID": "methods.html#checking-against-eccc",
+    "href": "methods.html#checking-against-eccc",
+    "title": "Methods",
+    "section": "Checking against ECCC",
+    "text": "Checking against ECCC\nECCC publishes white Christmas odds for six BC cities, 1955 to 2024, without naming the stations it uses. Over the same years, this site’s records give similar figures: Kamloops 54% (ECCC 51%), Kelowna 63% (63%), Penticton 34% (31%), Prince George 91% (89%), Vancouver 9% (10%), and Victoria 10% (13%). Perfect Christmas figures were also close, for example Kamloops 25% (ECCC 25%, 1955 to 2007) and Vancouver 4% (4%)."
+  },
+  {
+    "objectID": "methods.html#reproducing-the-analysis",
+    "href": "methods.html#reproducing-the-analysis",
+    "title": "Methods",
+    "section": "Reproducing the analysis",
+    "text": "Reproducing the analysis\nAll code is on GitHub. From the project folder, in Terminal:\nRscript R/01_download.R        # about a minute; raw files go to data-raw/\nRscript R/02_join_stations.R   # station records for each place\nRscript R/03_analysis.R        # proportions, rate ratios, sensitivity analyses\nRscript R/04_banner.R          # hero stripes from the long-running stations\nRscript R/05_week_before.R     # snow a week before as a screening test\nquarto render\nThe analysis uses R with dplyr, tidyr, readr, purrr, stringr, httr2, and jsonlite; the robust variance is calculated in base R. The site uses Quarto, plotly, leaflet, and DT."
+  },
+  {
+    "objectID": "methods.html#reference",
+    "href": "methods.html#reference",
+    "title": "Methods",
+    "section": "Reference",
+    "text": "Reference\nZou G. A modified Poisson regression approach to prospective studies with binary data. American Journal of Epidemiology. 2004;159(7):702–706."
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Resources",
+    "section": "",
+    "text": "Every figure here comes from the analysis on this site, based on Environment and Climate Change Canada (ECCC) daily climate data for 1955 to 2025. Please name the source and the period with any figure, and link to the page it comes from."
+  },
+  {
+    "objectID": "resources.html#key-numbers",
+    "href": "resources.html#key-numbers",
+    "title": "Resources",
+    "section": "Key numbers",
+    "text": "Key numbers\n\n211 BC places have a snow depth on record for at least 20 Christmases from 1955 to 2025, 8,034 Christmas mornings in all. See Look up your town.\nCity odds of a white Christmas (share of observed Christmases with at least 2 cm on the ground):\n\nVancouver: 8% (95% CI 4% to 17%), 6 of 71 years\nVictoria: 10% (95% CI 5% to 19%), 7 of 69 years\nKelowna: 63% (95% CI 50% to 75%), 34 of 54 years\nKamloops: 54% (95% CI 43% to 66%), 37 of 68 years\nPrince George: 91% (95% CI 83% to 96%), 64 of 70 years\n\nWhite Christmases have become less common. Within the same places, the rate in 1991 to 2025 was about 11% lower than in 1961 to 1990 (rate ratio 0.89; 95% CI 0.85 to 0.93). See By decade.\nThe drop was largest in the 2000s and 2010s: rate ratios of 0.79 (95% CI 0.70 to 0.89) and 0.84 (95% CI 0.74 to 0.95) compared with the 1960s. The 2020s so far are not clearly different from the 1960s.\nLa Niña years were snowier. 54% of observed Christmases in La Niña years were white, compared with 40% in El Niño years (rate ratio 1.45; 95% CI 1.34 to 1.56, within the same places, adjusted for decade). See Snow factors.\nElevation matters most: 97% white at 1,000 m and above, 14% under 100 m."
+  },
+  {
+    "objectID": "resources.html#terms-in-plain-words",
+    "href": "resources.html#terms-in-plain-words",
+    "title": "Resources",
+    "section": "Terms in plain words",
+    "text": "Terms in plain words\n\nWhite Christmas\n\nAt least 2 cm of snow on the ground on Christmas morning (ECCC’s definition). Snow does not need to fall that day.\n\nPerfect Christmas\n\nA white Christmas with snow falling during the day as well.\n\nObserved Christmas\n\nA year when the station recorded a snow depth on 25 December. Years with no record are left out, not counted as snowless.\n\nProportion (or share)\n\nWhite Christmases divided by observed Christmases at a place.\n\nConfidence interval\n\nThe range of values consistent with the data. A place with few years of records has a wide range.\n\nRate ratio\n\nHow many times higher one rate is than another. A rate ratio of 0.89 means a rate 11% lower; 1.45 means 45% higher.\n\nStatistically significant\n\nWhen a 95% confidence interval for a ratio does not include 1, the difference is statistically significant at the 5% level.\n\nLa Niña and El Niño\n\nThe cool and warm phases of the tropical Pacific, which tilt BC winters colder and snowier (La Niña) or milder (El Niño)."
+  },
+  {
+    "objectID": "resources.html#things-to-keep-in-mind",
+    "href": "resources.html#things-to-keep-in-mind",
+    "title": "Resources",
+    "section": "Things to keep in mind",
+    "text": "Things to keep in mind\n\nThese are historical odds, not a forecast for this year.\nA station is a point. Snow at the airport may differ from snow downtown or up the hill.\nThe number of stations changes over time, so year-by-year counts of white places are not a trend. The rate ratios compare each place with itself.\nThe result for long-running stations alone is smaller and not statistically significant (rate ratio 0.94; 95% CI 0.88 to 1.01). Please mention this if you report the overall change.\nSee Limitations for more."
+  },
+  {
+    "objectID": "resources.html#download-the-numbers",
+    "href": "resources.html#download-the-numbers",
+    "title": "Resources",
+    "section": "Download the numbers",
+    "text": "Download the numbers\n\nWhite Christmas odds for every place (CSV): place, location, elevation, observed and white Christmases, shares with 95% confidence intervals at 2 cm and 1 cm, perfect Christmases, and the 1955 to 1990 and 1991 to 2025 comparison.\nYear-by-year records for every place (CSV): one row per place and observed year, with snow depth and new snow."
+  },
+  {
+    "objectID": "resources.html#reusing-this-material",
+    "href": "resources.html#reusing-this-material",
+    "title": "Resources",
+    "section": "Reusing this material",
+    "text": "Reusing this material\n\nCharts, text, and the derived tables above: free to reuse under CC BY 4.0. Please credit “Emma Branch, Source to Sea Data” and link to the page.\nUnderlying observations: these come from Environment and Climate Change Canada and must carry ECCC’s attribution: “Contains information licenced under the Data Server End-use Licence of Environment and Climate Change Canada.” The original data are available from ECCC’s historical climate data and the MSC GeoMet API.\nEl Niño and La Niña index: NOAA Climate Prediction Center, public domain.\nCode: MIT licence, on GitHub.\n\nSuggested citation: Branch, E. (2026). Will it be a white Christmas? Odds of snow on the ground on 25 December at BC weather stations, 1955 to 2025. Source to Sea Data. https://emmabranch.github.io/bc-white-christmas/"
+  },
+  {
+    "objectID": "resources.html#questions-or-specific-numbers",
+    "href": "resources.html#questions-or-specific-numbers",
+    "title": "Resources",
+    "section": "Questions or specific numbers",
+    "text": "Questions or specific numbers\nIf you need a figure for a particular place or period, or want to check how something was calculated, email hello@sourcetoseadata.ca."
+  }
+]

@@ -1,0 +1,16 @@
+---
+title: "About"
+subtitle: "Why this project, and who made it"
+---
+
+## Why white Christmases?
+
+Every December, someone asks whether it will snow for Christmas. Environment and Climate Change Canada keeps daily snow depth records for weather stations across British Columbia, some going back to the 1950s. This project turns those records into the odds of a white Christmas for each community, with honest uncertainty, and asks how those odds have changed.
+
+## About the author
+
+Emma Branch is an epidemiologist and PhD candidate in Population and Public Health at the University of British Columbia. She also runs [Source to Sea Data](https://sourcetoseadata.ca/), a small independent data consultancy. This is a personal project. More projects: [emmabranch.github.io](https://emmabranch.github.io/).
+
+This site is not affiliated with or endorsed by Environment and Climate Change Canada. The observations are theirs; the analysis and interpretation are mine.
+
+This project was made on the territories of the Coast Salish peoples, including the kʷikʷəƛ̓əm (Kwikwetlem) First Nation.

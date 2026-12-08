@@ -1,0 +1,167 @@
+---
+title: "Look up your town"
+subtitle: "The share of observed Christmases with at least 2 cm of snow on the ground, 1955 to 2025"
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Data: data/results_places.csv, made by R/03_analysis.R from Environment and
+# Climate Change Canada daily climate data (see Methods).
+library(dplyr)
+library(leaflet)
+library(DT)
+library(htmltools)
+source("R/theme_eb.R")
+eb_use("bc-white-christmas")
+
+p <- readr::read_csv("data/results_places.csv", show_col_types = FALSE,
+                     col_types = readr::cols(record = "c", .default = "?"))
+stn <- readr::read_csv("data/record_stations.csv", show_col_types = FALSE,
+                       col_types = readr::cols(record = "c", id = "c", .default = "?"))
+
+# Station names behind each record, for the popup
+stn_names <- stn |>
+  arrange(record, desc(role == "anchor"), desc(n_obs)) |>
+  summarise(stations = paste(name, collapse = "; "), .by = record)
+
+# Snow a week before (R/05_week_before.R): predictive values for each place
+wk <- readr::read_csv("data/results_week_before_places.csv", show_col_types = FALSE,
+                      col_types = readr::cols(record = "c", .default = "?"))
+p <- p |> left_join(wk, by = "record")
+
+# Two records share a place name; add the elevation to tell them apart
+p <- p |>
+  left_join(stn_names, by = "record") |>
+  mutate(place = if_else(place %in% place[duplicated(place)],
+                         paste0(place, " (", round(elev_m), " m)"), place))
+
+f0 <- function(x) formatC(x, format = "f", digits = 0)
+
+p <- p |>
+  mutate(
+    label = paste0(place, ": ", f0(pct), "%"),
+    change = case_when(
+      !is.na(rr_place) ~ paste0("1991 to 2025: ", f0(pct_late), "% (", n_late,
+                                " Christmases); 1955 to 1990: ", f0(pct_early), "% (", n_early,
+                                ")<br>Rate ratio ", formatC(rr_place, format = "f", digits = 2),
+                                " (95% CI ", formatC(rr_place_lcl, format = "f", digits = 2), " to ",
+                                formatC(rr_place_ucl, format = "f", digits = 2), ")"),
+      TRUE ~ "Too few years in one period (or no white Christmases) to compare 1955 to 1990 with 1991 to 2025"),
+    popup = paste0(
+      "<b style='font-size:1.05rem'>", place, "</b><br>",
+      "<b>", f0(pct), "%</b> of observed Christmases were white (", n_white, " of ", n_obs, ")<br>",
+      "95% CI ", f0(lcl), "% to ", f0(ucl), "%<br>",
+      "With a 1 cm threshold: ", f0(pct_1cm), "%<br>",
+      "Perfect Christmas (snow falling too): ", f0(pct_perfect), "% (of ", n_perfect_obs, ")<br>",
+      change, "<br>",
+      if_else(n_pos > 0,
+              paste0("Snow on 18 December was followed by a white Christmas in ", white_if_pos,
+                     " of ", n_pos, " years<br>"), ""),
+      if_else(n_neg > 0,
+              paste0("No snow on 18 December was followed by a green Christmas in ", green_if_neg,
+                     " of ", n_neg, " years<br>"), ""),
+      "<span style='font-family:Space Mono,monospace;font-size:11px;color:#5A544A'>",
+      "Observed ", first_obs, " to ", last_obs, " · elevation ", round(elev_m), " m<br>",
+      "Stations: ", stations, "</span>")
+  ) |>
+  arrange(desc(n_obs))   # short records drawn last, on top
+
+# Colour: share white, on a single-hue plum scale (pale pink to plum to deep
+# plum), so it reads for colourblind readers and in greyscale.
+plum_ramp <- c("#FBE6FF", "#F5B8FF", "#C94FD0", "#9B0FA0", "#4A0450")
+pal <- colorNumeric(plum_ramp, domain = c(0, 100))
+pal_rev <- colorNumeric(rev(plum_ramp), domain = c(0, 100))
+
+# Table of every place. The hidden first column (record ID) links a row to
+# its circle on the map.
+tab <- p |>
+  arrange(place) |>
+  transmute(record, Place = place, `White (%)` = round(pct),
+            `95% CI` = paste0(f0(lcl), " to ", f0(ucl)),
+            `Christmases observed` = n_obs,
+            Years = paste0(first_obs, " to ", last_obs),
+            `Elevation (m)` = round(elev_m))
+
+# Place names and record IDs for the search box (used by the script below)
+lookup <- jsonlite::toJSON(setNames(as.list(tab$record), tab$Place), auto_unbox = TRUE)
+```
+
+Type your town in the box (or click a circle) to zoom in and see its numbers. Each circle is one place's weather station record, joined across stations that moved nearby. The colour shows the share of observed Christmases that were white, and the larger the circle, the more Christmases were observed. The table below the map lists every place; click a row to find it on the map.
+
+```{r}
+#| label: search
+tags$div(
+  class = "place-search",
+  tags$label(`for` = "place-search", "Find a place"),
+  tags$input(id = "place-search", type = "search", list = "place-list",
+             placeholder = "Start typing, for example Kelowna", autocomplete = "off"),
+  tags$datalist(id = "place-list", lapply(tab$Place, function(x) tags$option(value = x)))
+)
+```
+
+```{r}
+#| label: map
+#| fig-height: 6.5
+leaflet(p, options = leafletOptions(minZoom = 4, maxZoom = 11), height = 560,
+        elementId = "xmas-map") |>
+  addProviderTiles(providers$Esri.WorldGrayCanvas) |>
+  fitBounds(-134, 48.3, -114.5, 59.5) |>
+  addCircleMarkers(lng = ~lon, lat = ~lat, radius = ~3 + sqrt(n_obs), layerId = ~record,
+                   color = eb_col$ink, weight = 1.2, opacity = 1,
+                   fillColor = ~pal(pct), fillOpacity = 0.9,
+                   label = ~label, popup = ~popup) |>
+  # Legend with 100% at the top: a reversed palette, with labels sorted to match
+  addLegend("bottomleft", pal = pal_rev, values = c(0, 100), opacity = 1,
+            title = "White Christmases",
+            labFormat = labelFormat(suffix = "%", transform = function(x) sort(x, decreasing = TRUE)))
+```
+
+```{r}
+#| label: table
+datatable(
+  tab,
+  elementId = "xmas-table",
+  rownames = FALSE,
+  selection = "none",
+  options = list(pageLength = 10, order = list(list(1, "asc")), dom = "ftip",
+                 language = list(search = "Filter the table:"),
+                 columnDefs = list(list(visible = FALSE, targets = 0)))
+)
+```
+
+```{r}
+#| label: search-script
+# Search box and table rows: zoom the map to the chosen place and open its
+# popup. The map is found through the htmlwidgets API once it has rendered.
+tags$script(HTML(paste0("
+(function () {
+  var places = ", lookup, ";
+  function showPlace(id) {
+    var el = document.getElementById('xmas-map');
+    var w = el && HTMLWidgets.find('#xmas-map');
+    var map = w && w.getMap && w.getMap();
+    if (!map) return;
+    var layer = map.layerManager.getLayer('marker', id);
+    if (!layer) return;
+    map.flyTo(layer.getLatLng(), 9, {duration: 0.8});
+    map.once('moveend', function () { layer.openPopup(); });
+    el.scrollIntoView({behavior: 'smooth', block: 'center'});
+  }
+  var box = document.getElementById('place-search');
+  function fromBox() {
+    var id = places[box.value];
+    if (id) showPlace(id);
+  }
+  box.addEventListener('change', fromBox);
+  box.addEventListener('keydown', function (e) { if (e.key === 'Enter') fromBox(); });
+  // Table rows: the hidden first column holds the record ID
+  $(document).on('click', '#xmas-table tbody tr', function () {
+    var row = $('#xmas-table table.dataTable').DataTable().row(this).data();
+    if (row) showPlace(row[0]);
+  });
+})();
+")))
+```
+
+The confidence interval shows how much the share could differ by chance, given the number of Christmases observed. Places with short records have wide intervals. Places are included if they have at least 20 observed Christmases; see [Methods](methods.qmd).

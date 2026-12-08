@@ -1,0 +1,157 @@
+---
+title: "Snow factors"
+subtitle: "Snow a week before, La Niña, elevation, and the perfect Christmas"
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Data: data/results_enso.csv, results_enso_raw.csv, results_elevation.csv, and
+# results_places.csv, made by R/03_analysis.R. ENSO phases are from the NOAA
+# Climate Prediction Center Oceanic Niño Index (public domain).
+library(dplyr)
+library(plotly)
+source("R/theme_eb.R")
+eb_use("bc-white-christmas")
+
+enso     <- readr::read_csv("data/results_enso.csv", show_col_types = FALSE)
+enso_raw <- readr::read_csv("data/results_enso_raw.csv", show_col_types = FALSE)
+elev     <- readr::read_csv("data/results_elevation.csv", show_col_types = FALSE)
+places   <- readr::read_csv("data/results_places.csv", show_col_types = FALSE)
+oni      <- readr::read_csv("data/oni_ond.csv", show_col_types = FALSE)
+wk       <- readr::read_csv("data/results_week_before.csv", show_col_types = FALSE)
+w <- function(g, m) filter(wk, group == g, measure == m)
+wpct <- function(g, m) { x <- w(g, m); paste0(f0(x$estimate), "% (95% CI ", f0(x$lcl), "% to ", f0(x$ucl), "%)") }
+
+f0 <- function(x) formatC(x, format = "f", digits = 0, big.mark = ",")
+f2 <- function(x) formatC(x, format = "f", digits = 2)
+ci <- function(d) paste0(f2(d$rr), " (95% CI ", f2(d$lcl), " to ", f2(d$ucl), ")")
+ci_in <- function(d) paste0(f2(d$rr), "; 95% CI ", f2(d$lcl), " to ", f2(d$ucl))
+le  <- filter(enso, model == "Main: La Niña compared with El Niño")
+ln  <- filter(enso, model == "Main: 2 cm, adjusted for decade", phase == "La Niña")
+en  <- filter(enso, model == "Main: 2 cm, adjusted for decade", phase == "El Niño")
+raw <- function(ph) filter(enso_raw, enso == ph)
+n_years <- oni |> filter(between(year, 1955, 2025)) |> count(enso)
+ny <- function(ph) n_years$n[n_years$enso == ph]
+
+# Bar style: project colours with ink outlines; position and labels carry
+# the meaning, so colour is not needed to read the chart
+bar <- function(col) list(color = col, line = list(color = "#111111", width = 1.5))
+```
+
+## Snow a week before
+
+If there is snow on the ground on 18 December, will it still be a white Christmas? Here, snow (at least 2 cm) a week before is treated like a screening test, and a white Christmas is the outcome it tries to predict. Both days come from the same station in the same year: `r f0(w("All places", "ppv")$n_years)` place-years at `r w("All places", "ppv")$n_places` places.
+
+Across BC, a week-before snow cover was followed by a white Christmas `r wpct("All places", "ppv")` of the time (the positive predictive value). No snow a week before was followed by a green Christmas `r wpct("All places", "npv")` of the time (the negative predictive value). The test caught `r wpct("All places", "sensitivity")` of white Christmases (sensitivity) and correctly ruled out `r wpct("All places", "specificity")` of green ones (specificity).
+
+The catch, familiar from medical screening: predictive values depend on how common the outcome is. On the coast, where white Christmases are rare, snow a week before is a much weaker sign: it was followed by a white Christmas only `r wpct("Under 100 m", "ppv")` of the time at stations under 100 m. In the mountains, where white Christmases are the rule, it is the absence of snow that tells you little.
+
+```{r}
+#| label: chart-week
+#| fig-height: 4.5
+wb <- wk |>
+  filter(group != "All places", measure %in% c("ppv", "npv")) |>
+  mutate(group = factor(group, levels = c("Under 100 m", "100 to 499 m", "500 to 999 m", "1,000 m and over")),
+         lab = if_else(measure == "ppv", "Snow a week before: white Christmas (PPV)",
+                       "No snow a week before: green Christmas (NPV)"))
+p <- plot_ly()
+for (m in c("ppv", "npv")) {
+  x <- filter(wb, measure == m)
+  p <- p |> add_trace(
+    data = x, x = ~group, y = ~estimate, type = "bar", name = x$lab[1],
+    marker = bar(if (m == "ppv") "#9B0FA0" else "#8FE3FF"),
+    error_y = list(type = "data", symmetric = FALSE, array = ~ucl - estimate,
+                   arrayminus = ~estimate - lcl, color = "#111111", thickness = 1.5, width = 5),
+    text = ~paste0("<b>", group, "</b><br>", lab, "<br>", f0(estimate), "% (95% CI ", f0(lcl),
+                   "% to ", f0(ucl), "%)<br>White Christmases here: ",
+                   f0(filter(wk, measure == "prevalence")$estimate[match(group, filter(wk, measure == "prevalence")$group)]), "% of years"),
+    hoverinfo = "text", textposition = "none")
+}
+p |>
+  layout(barmode = "group",
+         xaxis = list(title = "Station elevation", fixedrange = TRUE),
+         yaxis = list(title = "Per cent", range = c(0, 100), fixedrange = TRUE),
+         legend = list(orientation = "h", y = 1.15)) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "y")
+```
+
+Confidence intervals come from a cluster bootstrap over places, because years at the same place are not independent. Few high stations ever had a snowless 18 December, so the negative predictive value at 1,000 m and over is very uncertain. Each place's own figures are in its popup on the [map](map.qmd).
+
+## El Niño and La Niña
+
+La Niña and El Niño are the cool and warm phases of the tropical Pacific. They tilt BC winters colder and snowier (La Niña) or milder (El Niño). Each Christmas was classed by NOAA's Oceanic Niño Index for October to December of that year. From 1955 to 2025 there were `r ny("La Niña")` La Niña Christmases, `r ny("El Niño")` El Niño Christmases, and `r ny("Neutral")` neutral ones.
+
+A white Christmas was more likely in La Niña years: `r f0(raw("La Niña")$pct)`% of observed Christmases, compared with `r f0(raw("Neutral")$pct)`% in neutral years and `r f0(raw("El Niño")$pct)`% in El Niño years. Within the same places, and adjusted for decade, the rate ratio for La Niña compared with El Niño is `r ci(le)`. Compared with neutral years, La Niña's rate ratio is `r ci(ln)` and El Niño's is `r ci(en)`.
+
+```{r}
+#| label: chart-enso
+#| fig-height: 4.5
+e <- enso_raw |>
+  mutate(enso = factor(enso, levels = c("El Niño", "Neutral", "La Niña"))) |>
+  arrange(enso)
+plot_ly(e, x = ~enso, y = ~pct, type = "bar",
+        marker = list(color = c("#F5B8FF", "#F3EEE3", "#8FE3FF"), line = list(color = "#111111", width = 1.5)),
+        error_y = list(type = "data", symmetric = FALSE, array = ~ucl - pct, arrayminus = ~pct - lcl,
+                       color = "#111111", thickness = 1.5, width = 6),
+        text = ~paste0("<b>", enso, "</b><br>", f0(pct), "% white (", n_white, " of ", n_obs,
+                       ")<br>95% CI ", f0(lcl), "% to ", f0(ucl), "%"),
+        hoverinfo = "text", textposition = "none") |>
+  layout(xaxis = list(title = "", fixedrange = TRUE),
+         yaxis = list(title = "Observed Christmases that were white (%)", range = c(0, 70), fixedrange = TRUE)) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "y")
+```
+
+The raw percentages mix places with very different snow chances. The rate ratios compare each place with itself, so they are the better guide to the size of the effect.
+
+## Elevation
+
+Elevation matters more than anything else here. `r f0(elev$pct[elev$band == "1,000 m and over"])`% of observed Christmases at places 1,000 m and higher were white, compared with `r f0(elev$pct[elev$band == "Under 100 m"])`% at places under 100 m (mostly on the coast). This comparison is between places, adjusted for decade, so it also reflects where low and high stations are: most low stations are near the ocean.
+
+```{r}
+#| label: chart-elevation
+#| fig-height: 4.5
+el <- elev |> mutate(band = factor(band, levels = band))
+plot_ly(el, x = ~band, y = ~pct, type = "bar",
+        marker = bar("#9B0FA0"),
+        error_y = list(type = "data", symmetric = FALSE, array = ~pct_ucl - pct, arrayminus = ~pct - pct_lcl,
+                       color = "#111111", thickness = 1.5, width = 6),
+        text = ~paste0("<b>", band, "</b> (", places, " places)<br>", f0(pct), "% white<br>",
+                       ifelse(rr == 1, "Reference group",
+                              paste0("Rate ratio ", f2(rr), " (95% CI ", f2(lcl), " to ", f2(ucl), ")"))),
+        hoverinfo = "text", textposition = "none") |>
+  layout(xaxis = list(title = "Station elevation", fixedrange = TRUE),
+         yaxis = list(title = "Observed Christmases that were white (%)", range = c(0, 100), fixedrange = TRUE)) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "y")
+```
+
+## The perfect Christmas
+
+A "perfect" Christmas, in Environment and Climate Change Canada's phrase, has snow on the ground in the morning and snow falling during the day. Here, that means at least 2 cm on the ground and at least 0.2 cm of new snow on 25 December. Years when new snow was not recorded are left out.
+
+```{r}
+#| label: chart-perfect
+#| fig-height: 5.6
+top <- places |>
+  filter(n_perfect_obs >= 30) |>
+  slice_max(pct_perfect, n = 12, with_ties = FALSE) |>
+  arrange(pct_perfect) |>
+  mutate(place = factor(place, levels = place))
+plot_ly(top, y = ~place, x = ~pct_perfect, type = "bar", orientation = "h",
+        marker = bar("#8FE3FF"),
+        error_x = list(type = "data", symmetric = FALSE, array = ~ucl_perfect - pct_perfect,
+                       arrayminus = ~pct_perfect - lcl_perfect, color = "#111111", thickness = 1.5, width = 4),
+        text = ~paste0("<b>", place, "</b><br>", f0(pct_perfect), "% perfect (", n_perfect, " of ",
+                       n_perfect_obs, ")<br>95% CI ", f0(lcl_perfect), "% to ", f0(ucl_perfect), "%"),
+        hoverinfo = "text", textposition = "none") |>
+  layout(xaxis = list(title = "Observed Christmases that were perfect (%)", range = c(0, 100), fixedrange = TRUE),
+         yaxis = list(title = "", fixedrange = TRUE),
+         margin = list(l = 10)) |>
+  config(displayModeBar = FALSE) |>
+  eb_plotly(grid = "x")
+```
+
+Places with at least 30 Christmases where both snow depth and new snow were recorded. Every place's perfect Christmas figure is in its popup on the [map](map.qmd).

@@ -1,0 +1,110 @@
+/*-- scss:defaults --*/
+/* Fonts, navbar, headings, links, footer, hero, stat boxes, and buttons come
+   from the shared brand kit (_brand.yml and brand.scss). This file keeps only
+   what is special to this site. */
+
+/*-- scss:rules --*/
+
+/* ---------- Project colours: mulled-wine plum and icy blue, Colour block style ----------
+   main plum #9B0FA0 (links, heading bars, charts; white text 7.1:1, on paper 6.1:1)
+   light pink #F5B8FF (on ink, 11.9:1)
+   pop icy blue #8FE3FF (accent words and button on the plum hero; ink text 13.1:1)
+   Hue 298: 24 degrees from bike recall's purple and 29 from the REDCap and Fraser magentas. */
+:root {
+  --eb-accent: #9B0FA0;
+  --eb-accent-2: #8FE3FF;
+  --eb-accent-light: #F5B8FF;
+  --eb-pop: #8FE3FF;
+  --eb-hero-glow: rgba(143, 227, 255, 0.22);
+  /* Colour block style: hero in the main colour, paper text, pop accent words and button */
+  --eb-hero-shade: 155, 15, 160;
+  --eb-hero-ink: #F3EEE3;
+  --eb-hero-accent: var(--eb-pop);
+  --eb-hero-btn: var(--eb-pop);
+  --eb-hero-btn-ink: #111111;
+  --eb-stripe: #111111;
+}
+
+/* ---------- Hero: falling snow in dotwork ----------
+   Two offset layers of paper dots over the plum, like flash-sheet stippling.
+   Decoration only; the data stripes may replace it once the analysis is done. */
+.hero-full.snow {
+  background-color: #9B0FA0;
+  background-image:
+    radial-gradient(circle, rgba(243, 238, 227, 0.55) 1.6px, transparent 2.2px),
+    radial-gradient(circle, rgba(143, 227, 255, 0.45) 1.1px, transparent 1.7px);
+  background-size: 34px 34px, 22px 22px;
+  background-position: 0 0, 11px 13px;
+}
+/* Keep the dots visible on the right and calm behind the words on the left */
+.hero-full.snow::before {
+  background: linear-gradient(100deg, rgba(var(--eb-hero-shade), 0.92) 0%, rgba(var(--eb-hero-shade), 0.7) 45%,
+                              rgba(var(--eb-hero-shade), 0) 90%);
+}
+@media (max-width: 900px) {
+  .hero-full.snow::before {
+    background: linear-gradient(100deg, rgba(var(--eb-hero-shade), 0.9) 0%, rgba(var(--eb-hero-shade), 0.8) 100%);
+  }
+}
+
+/* ---------- Stat boxes: plum, icy blue, ink, pink ---------- */
+.stat-box:nth-child(1) { border-top-color: #9B0FA0; }
+.stat-box:nth-child(2) { border-top-color: #8FE3FF; }
+.stat-box:nth-child(3) { border-top-color: #111111; }
+.stat-box:nth-child(4) { border-top-color: #F5B8FF; }
+
+/* ---------- Spacing ---------- */
+h3 { margin-top: 1.8rem; }
+html { scroll-padding-top: 70px; }
+
+/* ---------- Navbar: keep each label on one line ---------- */
+.navbar .nav-link { white-space: nowrap; }
+/* Eight tabs plus a long title: tighten the tabs on mid-width screens so the
+   full title still fits */
+@media (min-width: 992px) and (max-width: 1400px) {
+  .navbar .nav-link { padding-left: 0.4rem !important; padding-right: 0.4rem !important; font-size: 0.92rem; }
+  .navbar-title { white-space: nowrap; }
+}
+@media (min-width: 992px) and (max-width: 1200px) {
+  .navbar-title { font-size: 0.95rem !important; }
+  .navbar .nav-link { padding-left: 0.3rem !important; padding-right: 0.3rem !important; font-size: 0.85rem; }
+}
+
+/* ---------- Find a place (map page) ---------- */
+.place-search { margin: 0.5rem 0 1rem; position: relative; z-index: 1100; }
+.place-search label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+.place-search input {
+  width: 100%; max-width: 28rem; padding: 0.5rem 0.75rem; font-size: 1rem;
+  border: 2px solid #111111; border-radius: 0; background: #FFFFFF;
+  box-shadow: 4px 4px 0 #9B0FA0;
+}
+.place-search input:focus { outline: 3px solid #8FE3FF; outline-offset: 1px; }
+#xmas-table tbody tr { cursor: pointer; }
+
+/* ---------- Hero: data stripes with dotwork snow on top ----------
+   Stripes: figures/banner_stripes.png (R/04_banner.R). The plum overlay is
+   strong behind the words on the left and fades out to the right so the
+   stripes show at full colour; the dots sit over everything. */
+.hero-full.snow {
+  background-image:
+    radial-gradient(circle, rgba(243, 238, 227, 0.55) 1.6px, transparent 2.2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.35) 1.1px, transparent 1.7px),
+    url('figures/banner_stripes.png');
+  background-size: 34px 34px, 22px 22px, cover;
+  background-position: 0 0, 11px 13px, center;
+}
+.hero-full.snow::before {
+  background: linear-gradient(100deg, rgba(var(--eb-hero-shade), 0.94) 0%, rgba(var(--eb-hero-shade), 0.86) 50%,
+                              rgba(var(--eb-hero-shade), 0.3) 70%, rgba(var(--eb-hero-shade), 0) 88%);
+}
+@media (max-width: 900px) {
+  .hero-full.snow::before {
+    background: linear-gradient(100deg, rgba(var(--eb-hero-shade), 0.92) 0%, rgba(var(--eb-hero-shade), 0.86) 100%);
+  }
+}
+
+/* Stat box tops: none in plum, so the first box shows against the plum hero */
+.stat-box:nth-child(1) { border-top-color: #8FE3FF; }
+.stat-box:nth-child(2) { border-top-color: #F5B8FF; }
+.stat-box:nth-child(3) { border-top-color: #111111; }
+.stat-box:nth-child(4) { border-top-color: #F3EEE3; }

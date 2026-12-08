@@ -1,0 +1,17 @@
+{
+  "hash": "eeb840efa512686b1483bff8aa3c2bd9",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Limitations\"\nsubtitle: \"What these numbers can and cannot tell you\"\n---\n\n\n\n- **These are past odds, not a forecast.** Each place's share describes the Christmases that were observed there. The weather this December depends on this December. For the coming days, see [ECCC's forecasts](https://weather.gc.ca/).\n- **Coverage changes a lot over time.** Only about 40 to 50 stations reported snow depth each Christmas before 1980, mostly airports and lightstations. Several hundred did from 1980 to the mid-1990s, and fewer since. The models compare each place with itself to deal with this, but the early decades rest on a small, mostly low-elevation set of stations, and their confidence intervals are wider.\n- **Missing years may not be random.** Years with no snow depth are left out, not counted as zero. If an observer was more likely to skip the measurement on a snowless (or very snowy) Christmas, a place's share would be biased. There is no way to check this in the data. Every share on the site shows its denominator so readers can see how many years it rests on.\n- **Joined records mix nearby stations.** Joining stations within 10 km and 100 m of elevation makes long records possible, but snow depth can differ over short distances, especially near the coast and in valleys. Joined stations agreed on white or not in 95.6% of overlapping years, and the results changed little when only each record's anchor station was used.\n- **A station is a point, not a town.** A town's snow can differ between the valley bottom and the hillside, or between the airport and downtown. The \"place\" names come from station names, and some records are at dams, lightstations, or ski hills rather than in a community.\n- **Observation times differ.** ECCC's definition uses the 7 a.m. reading. The daily data combine stations with different observation routines (verify), which could shift a borderline year either way.\n- **Short records have wide intervals.** A place with 20 observed Christmases has a 95% confidence interval roughly 40 percentage points wide when its share is near 50%. Places with fewer than 20 observed Christmases are not shown.\n- **The balanced panel result is not statistically significant.** The places with good coverage in every decade (mostly airports and lightstations) show a smaller drop (rate ratio 0.94; 95% CI 0.88 to 1.01) than the full set. The full analysis includes many more places but relies on stations that start around 1980, so the change it shows is weighted towards the period after 1980.\n- **The latest years are a partial decade.** 2020 to 2025 includes the snowy Christmases of 2021 and 2022. Six years are too few to say whether that period differs from the 1960s.\n- **El Niño and La Niña are one influence among many.** The rate ratios describe an association across 71 Christmases; they do not predict any single year.\n- **Elevation is confounded with distance from the ocean.** Most low stations are on the coast, so the elevation comparison also reflects the milder coastal climate.\n",
+    "supporting": [
+      "limitations_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
